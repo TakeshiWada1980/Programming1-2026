@@ -41,7 +41,7 @@ var:
 
 動画のなかで解説されていた知識でも、動画の構成でも、シーンの描写でも、セリフでも何でもよいので **具体的な内容** を挙げ、それを言葉として表現してみてください。通常、多くの人は、それらを5つも挙げることはできません。また、1週間のなかで相当時間・相当数の動画を視聴していても、実際に記憶に残るものはほんのわずかです。
 
-「**動画を視聴している瞬間**」は <span class="masked">工夫された分かりやすい解説によって、内容を十分に理解できている感覚、内容が頭に入ってきている感覚があっても</span>、翌日には何も残っていない (動画から得たものを思い出すことも、活かすこともきない) というのが実際です。残念ながら、授業においても基本的には同じことが起きます。
+「**動画を視聴している瞬間**」は <span class="masked">工夫された分かりやすい解説によって、内容を十分に理解できている感覚、内容が頭に入ってきている感覚があっても</span>、翌日には何も残っていない (動画から得たものを思い出すことも、活かすこともできない) というのが実際です。残念ながら、授業においても基本的には同じことが起きます。
 </div>
 
 ::: {.balloon .char-01 .face-01 .tone-pink}
@@ -71,11 +71,27 @@ name = '高専太郎'
 print(f'{random_greeting()}、{name}さん')
 ```
 
-このプログラムは、大きく分けて「`random_greeting` 関数」と「それを呼び出して使用する**メイン処理**」から構成されています。ここでの `random_greeting` 関数は3行程度の短いものですが、実際の開発においては **関数やクラスの定義は何百行にも及ぶこと** があります (クラスの詳細は後の講義で扱います) 。そのような場合、<span class="masked">プログラムの可読性、保守性、再利用性を高める</span>ために、あるいは **チーム開発を円滑に進めるために** (=<span class="masked">各メンバーの担当範囲・責任を明確にして、コード編集における衝突を減らす</span>ために) 、「関数」や「クラス」という単位で **プログラムコードを複数ファイルに分割して記述する必要性** が生じます。
+このプログラムは、大きく分けて「`random_greeting` 関数」と「それを呼び出して使用する**メイン処理**」から構成されています。
 
-例えば、Jupyter や GoogleColab などのノートブック環境では、次のように **複数のセルに処理を分割して記述すること** ができます。具体的には、1個目のコードセルには `random_greeting` 関数の定義だけを記述し、2個目には、それを呼び出すメイン処理だけを記述するということができます (<span class="masked">2番目のコードセルには `%reset -f` を記述しない点に注意してください</span>)。これらのセルを順番に実行することで、複数のセルにプログラムが分割されていても、挨拶アプリ全体として機能させることができます。
+::: {.balloon .char-01 .face-05 .tone-blue}
+
+ここでの `random_greeting` 関数は3行程度の短いものですが、実際の開発においては **関数やクラスの定義は何百行にも及ぶこと** があります (クラスの詳細は後の講義で扱います) 。
+:::
+
+そのような場合、プログラムの可読性、保守性、再利用性を高める</span>ために、あるいは **チーム開発を円滑に進めるために**、各メンバーの担当範囲・責任を明確にして、コード編集における衝突を減らす</span>ために) 、「関数」や「クラス」という単位で **プログラムコードを複数ファイルに分割して記述する必要性** が生じます。
+
+例えば、Jupyter や GoogleColab などのノートブック環境では、次のように **複数のセルに処理を分割して記述すること** ができます。
+
+具体的には、1個目のコードセルには `random_greeting` 関数の定義だけを記述し、2個目には、それを呼び出すメイン処理だけを記述するということができます。
 
 ![img](figs/22/colab-01.png)
+
+::: {.balloon .char-01 .face-01 .tone-pink}
+
+2番目のコードセルには `%reset -f` を記述しない点に注意してください。
+:::
+
+これらのセルを順番に実行することで、複数のセルにプログラムが分割されていても、挨拶アプリ全体として機能させることができます。
 
 一方で、**通常のPython環境 (ノートブック環境以外)** では、次のようにプログラムを **複数の Pythonファイル** (`.py`) に **分割して記述すること** ができます。
 
@@ -92,9 +108,10 @@ name = '高専太郎'
 print(f'{g.random_greeting()}、{name}さん')
 ```
 
+
 2つのファイル (`greeting.py` と `main.py` ) を **同じフォルダに配置** し、シェル (コマンドライン) から次のコマンドを実行することで (=<span class="masked">VSCodeで `main.py` をアクティブにして `F5` を押下することで</span>)、挨拶アプリ全体として機能させることができます。
 
-```
+```bash
 python main.py
 ```
 
@@ -104,11 +121,13 @@ Python (処理系) は、まず `main.py` ファイルを読み込みます。�
 
 この関数は、`main.py` からは `greeting.random_greeting()` のように <span class="masked">`ライブラリ名.関数名()`</span> という形式で呼び出しが可能になりますが、ここでは `as g` という **別名 (エイリアス)** をつけているので、**第03行目** では `g.random_greeting()` のように呼び出しています。同じように、もし `greeting.py` に `morning_greeting` という関数が定義されていれば、`main.py` からは <span class="masked">`g.morning_greeting()`</span> のように呼び出すことができます。
 
+#### 演習
+
 **演習1**: `greeting.py` に `morning_greeting` という関数 (内容は適当に設定せよ) を定義して、それを `main.py` から呼び出すように書き換え、動作を確認せよ。
 
 **演習2**: `messages.py` というファイルを新規作成し、そこに `login_message` という関数 (内容は適当に設定せよ) を定義して、それを `main.py` から呼び出すように書き換え、動作を確認せよ。
 
-### `if __name__ == '__main__':` について
+### if \_\_name\_\_ == '\_\_main\_\_': について
 
 ウェブで Python について調べているなかで `if __name__ == '__main__':` という記述を見かけたことがあると思います。これは、先述のように **複数ファイルにプログラムを分割して開発する際に重要な役割を果たすもの** になります。
 
@@ -126,7 +145,7 @@ for i in range(5):
   print(f'{i}. {random_greeting()}')
 ```
 
-しかし、上記のようなテストコードを `greeting.py` を書いてしまうと、`app.py`を実行した際、<span class="masked">次のような意図しない結果</span> 出力されてしまいます。**実際に試してみてください**。
+しかし、上記のようなテストコードを `greeting.py` に書いてしまうと、`main.py` を実行した際、<span class="masked">次のような意図しない結果</span> が出力されてしまいます。**実際に試してみてください**。
 
 ```
 0. こんにちは
@@ -137,7 +156,7 @@ for i in range(5):
 こんにちは、高専太郎さん
 ```
 
-これは、`app.py` の **第01行目** の `import greeting as g` という文によって `greeting.py` が読み込まれた際に、<span class="masked">第07行目から第09行目に記述したテストコードが実行されてしまう</span> ためです。
+これは、`main.py` の **第01行目** の `import greeting as g` という文によって `greeting.py` が読み込まれた際に、<span class="masked">第08行目から第10行目に記述したテストコードが実行されてしまう</span> ためです。
 
 この問題を解決するためには、次のように `greeting.py` を修正します。
 
@@ -154,17 +173,22 @@ if __name__ == '__main__':
     print(f'{i}. {random_greeting()}')
 ```
 
-この修正により `greeting.py` がシェルから直接実行される場合 (=<span class="masked">VSCodeで `greeting.py` をアクティブにして `F5` を押下する場合</span>) に限り、**テストコード** が実行されるようになります。逆に言えば `app.py` からのインポートされた際は **テストコード** (=`if __name__ == '__main__':` のコードブロック) は <span class="masked">実行されない</span> ようになります。
+この修正により `greeting.py` がシェルから直接実行される場合 (=<span class="masked">VSCodeで `greeting.py` をアクティブにして `F5` を押下する場合</span>) に限り、**テストコード** が実行されるようになります。逆に言えば `main.py` からインポートされた際は **テストコード** (=`if __name__ == '__main__':` のコードブロック) は <span class="masked">実行されない</span> ようになります。
 
-この挙動は、`greeting.py` の**第07行目** の `__name__` という <span class="masked">システムによって自動的に定義される「特殊な変数」</span> に関連します。`__name__` には、プログラムがシェルから直接実行されたときには `__main__` という文字列が格納されます。一方で、他のファイルから `import` された場合には、その**ファイル名** (例えば `import greeting as g` の場合には `greeting` という文字列) が格納されます。
+::: {.balloon .char-01 .face-05 .tone-blue}
+
+この挙動は、`greeting.py` の**第08行目** の `__name__` というシステムによって自動的に定義される「特殊な変数」に関連します。
+
+`__name__` には、プログラムがシェルから直接実行されたときには `__main__` という文字列が格納されます。一方で、他のファイルから `import` された場合には、その**ファイル名** (例えば `import greeting as g` の場合には `greeting` という文字列) が格納されます。
+:::
 
 この結果 `if __name__ == '__main__':` のコードブロックの内容は、**そのプログラムがシェルから直接実行されたときのみ** (=<span class="masked">VSCodeで、そのファイルをアクティブにして `F5` を押下したときのみ</span>) 実行されるようになります。
 
 基本的に、当該のファイルを他からインポートする可能性がなければ `if __name__ == '__main__':` は不要ですが、**御作法**として記述することが推奨されています (授業のなかで提示するサンプルコードでは省略することが多いですが...)。
 
----
+#### 演習
 
-**演習**: `greeting.py` を次のように書き換え、`greeting.py` をシェルから直接実行する場合と、`app.py` からインポートする場合の挙動の違いについて確認し、特殊変数 `__name__` についての理解を深めよ。
+**演習**: `greeting.py` を次のように書き換え、`greeting.py` をシェルから直接実行する場合と、`main.py` からインポートする場合の挙動の違いについて確認し、特殊変数 `__name__` についての理解を深めよ。
 
 ```python{.numberLines caption="greeting.py"}
 import random as r
@@ -197,99 +221,140 @@ if __name__ == '__main__':
 ただし、この講義内では解説の関係上、数字から始まるファイル名やハイフンを含むファイル名を使用することがあります。 
 </div>
 
-
 ## 演習のための環境構築・動作確認
 
-**_PyGame_** に関連した演習を行なうために (**既存のプロジェクトフォルダや環境を使いまわしをせずに**) 新規にプロジェクトフォルダを作成して、そこに開発環境を構築することを**強く推奨**します。以下、環境構築の手順を示します。
+**PyGame** というライブラリを使用した演習を行なうために (**既存のプロジェクトフォルダや環境を使いまわしをせずに**) 新規にプロジェクトフォルダを作成して、そこに開発環境を構築していきます。以下、環境構築の手順を示していきます。
 
-環境構築については[第09回講義](lecture09.html#vs-codeを使ったpythonプログラムの開発の流れ)で既に解説していますが、復習も兼ねて改めて解説します。<span class="masked">requirements.txt</span> を使ったライブラリの一括インストールなど、**新しい要素も含んでいるので注意** してください。
+::: {.balloon .char-01 .face-02 .tone-yellow}
+環境構築については [第09回講義](lecture09.html#vs-codeを使ったpythonプログラムの開発の流れ) で既に解説していますが、復習も兼ねて改めて解説します。`requirements.txt` を使ったライブラリの一括インストールなど、**新しい要素も含んでいるので注意** してください。
+:::
+
+### 環境構築 (準備：Pythonのバージョン確認)
+
+ここからしばらくの演習では **PyGame 2.6.1** を使用します。このライブラリを授業の手順どおりに動かすため、**Python 3.13.X** (ここで `X` はインストールしたバージョンに応じた数値) で開発環境を構築してください。
+
+まず **PowerShell** を開き、次のコマンドで **インストール済みの Python のバージョンと場所を一覧表示** してください。
+
+```bash
+py -0p
+```
+
+例えば、Python 3.14 と 3.13 がインストールされている場合は、次のように表示されます。
+
+```
+ -V:3.14 *        C:\Users\xxxx\AppData\Local\Programs\Python\Python314\python.exe
+ -V:3.13          C:\Users\xxxx\AppData\Local\Programs\Python\Python313\python.exe
+```
+
+**一覧に「**3.13**」があれば、準備できています**。上の例のように、別のバージョンに `*` が付いていても構いません。
+
+一方で、**一覧に「**3.13**」がなければ、[第09回講義](lecture09.html#vs-codeを使ったpythonプログラムの開発の流れ) に従って Python 3.13 を追加インストールしてください**。既に使っている Python 3.14 などは、そのまま残して共存させることができます。追加後は、もう一度、`py -0p` コマンドを実行して `3.13` が表示されることを確認してください。
+
+
+:::: {.balloon .char-01 .face-05 .tone-blue}
+
+`py` コマンドが使えない場合や、複数バージョンを共存させる手順に迷った場合は、次のように生成AIに質問してください。OS名や現在の Python のバージョンは、自分の環境にあわせて書き換えてください。
+
+:::prompts
+- Windows 11 で VSCode と PowerShell を使っています。現在 Python 3.14 を使用していますが、授業で PyGame 2.6.1 を使うため、Python 3.13 も追加インストールしたいです。  
+現在の環境を保ったまま共存させ、`py -0p` の一覧に 3.13 が表示され、`py -3.13 --version` で起動を確認できるようにする手順を教えてください。`py` コマンドが使えない場合の対処も案内してください。
+:::
+
+::::
+
+
 
 ### 環境構築
 
-**コマンドプロンプト** または **PowerShell** を起動し、プロジェクトフォルダ `Pygame-Playground` を作成・配置したいフォルダ (例えば `C:\Users\xxxx\Documents` ) まで移動してください。
+**PowerShell** で、プロジェクトフォルダ `Pygame-Playground` を作成したいフォルダまで移動してください。例えば `C:\Users\xxxx\Documents` に作成する場合は、次のように操作します。`xxxx` は自分のユーザー名に置き換えてください。
 
-```
+```bash
 cd "C:\Users\xxxx\Documents"
 ```
 
-`mkdir` でプロジェクトフォルダ `Pygame-Playground` を作成し、そのフォルダ内に移動して VSCode を起動します。プロジェクトフォルダの名前は、必要に応じて変更しても構いません。なお「**PowerShell**」では、以下の3つめのコマンドの末尾に `&` を「**つけない**」ようにしてください ( コマンドプロンプト や GitBash 環境では `&` を付けてください)。
-
-```
+```bash
 mkdir Pygame-Playground
-cd Pygame-Playground/
+```
+
+```bash
+cd Pygame-Playground
+```
+
+```bash
 code .
 ```
 
-VSCode が起動したら `Ctrl+J` で、VSCode のなかで **PowerShell (PS) モードの**「**ターミナル**」を開きます。正常に起動すれば、次のような入力待ちのプロンプトが表示されるはずです。
+VSCode が起動したら `Ctrl+J` で **PowerShell のターミナル** を開きます。次のように、プロジェクトフォルダ内で入力待ちになっていることを確認してください。
 
 ```
-PS C:\Users\xxxx\Documents\Pygame-Playground> 
+PS C:\Users\xxxx\Documents\Pygame-Playground>
 ```
 
-PS のターミナルから、次のコマンドを打ち込んで **Pythonの仮想環境** を構築し、有効化します (バックグラウンドでファイルのダウンロードが発生するので少し時間がかかります)。
+次のコマンドで **Python 3.13 の仮想環境** を作成し、有効化します。**`py -3.13` とバージョンを指定するため、既定の Python が 3.14 などでも、この仮想環境は 3.13 で作成されます**。
 
+```bash
+py -3.13 -m venv .venv
 ```
-python -m venv .venv
+
+```bash
 .venv/Scripts/Activate.ps1
 ```
 
-仮想環境が有効になると、プロンプトの先頭に `(.venv)` が表示され、次のようになるはずです。
+仮想環境が有効になると、プロンプトの先頭に `(.venv)` が表示されます。
 
 ```
 (.venv) PS C:\Users\xxxx\Documents\Pygame-Playground>
 ```
 
-ゲーム開発に必要なライブラリをインストールする前に、まずは「**pip本体**」を**最新版にアップグレード**します。次のコマンドを実行してください。
+この状態で `python --version` を実行し、**`Python 3.13.X` と表示されること** を確認してください。以降は、この仮想環境の `python` を使って作業します。
 
-```
-python -m pip install --upgrade pip
-```
-
-以下、ゲーム開発に必要な各種ライブラリをインストールしていきます。
-
-このプロジェクト (ここからの演習) では `pygame` の他に `jupyter`、`numpy`、`matplotlib`、`Pillow` など多数のライブラリを使用します。これらは `pip install pygame` のようなコマンドで個別にインストールすることもできますが、ここでは `requirements.txt` を使った **一括インストール** を試していきたいと思います。この方法は <span class="masked">`git clone` などで Python プロジェクトをローカル環境にクローンした際など、他のプロジェクトの環境を再現する場合</span> にも使うものなので覚えておいてください。
-
-まずは、**インストールするべきライブラリの一覧** が記載された [requirements.txt](data/22/requirements.txt) をダウンロードして、プロジェクトフォルダのトップ階層に配置してください。パスは `C:\Users\xxxx\Documents\Pygame-Playground\requirements.txt` となるはずです。
+次に、[requirements.txt](data/22/requirements.txt) をダウンロードして、**プロジェクトフォルダのトップ階層** に配置してください (**.venv** の内部ではないので注意！)。
 
 ![img](figs/22/vscode-03.png)
 
-VSCode で `requirements.txt` の内容を確認してください。ファイルの内容は、次のようになっているはずです。
+このファイルには、**PyGame 2.6.1 を含む、この演習で必要なライブラリとバージョン** が記載されています。PyGame や Jupyter などを利用する際に間接的に必要となるライブラリも含まれるため、多数の名前が並んでいます。
 
-```
-anyio==4.12.0
-argon2-cffi==25.1.0
-argon2-cffi-bindings==25.1.0
-arrow==1.4.0
-asttokens==3.0.1
-async-lru==2.0.5
-attrs==25.4.0
-babel==2.17.0
-...(略)...
+仮想環境が有効なターミナルで、次のコマンドを順番に実行してください。pip 本体をアップグレードしたあと、`requirements.txt` に記載されたライブラリを **一括インストール** します。
+
+```bash
+python -m pip install --upgrade pip
 ```
 
-このファイルには、インストールするべきライブラリ (=パッケージやモジュールとも呼ばれます) と、その <span>バージョン</span> が記載されています。**これまでに見たこともないようなライブラリも多数含まれていますが**、それらは `pygame` や `numpy`、`jupyter` を利用する際に <span class="masked">間接的に必要となるライブラリ</span> です。これまで `pip install numpy` のように個別にライブラリをインストールしていた際にも、自動的にインストールされていました。この `requirements.txt` には、そのように間接的に必要となるライブラリも **明示的に記述** されています。なお、このように「**あるライブラリの実行に、他のライブラリが必要になる関係**」を <span class="masked">依存関係</span> といいます。
-
-VSCodeのターミナルから、次のコマンドを使用して、`requirements.txt` に記載されているライブラリを **一括インストール** してください (大量のライブラリをインポートするので時間がかかります)。
-
-```
-pip install -r requirements.txt
+```bash
+python -m pip install -r requirements.txt
 ```
 
-<div class="note type-senior">
-**requirements.txt の作成**
+回線速度によっては、インストールに時間がかかります。待ち時間は、講義資料を先読みしておいてください。
 
-**現在のPython環境** (**有効化されている仮想環境**) にインストールされているライブラリの `requirements.txt` を作成するためには、以下のコマンドを使用します。ファイル名は `requirements.txt` である必要はありませんが、慣習的にこの名前が用いられます。
+:::{.note .type-caution}
+
+ここで、次のようなエラー (Windows の ファイルパスの長さ制限を超えた状態) が発生した場合は
 
 ```
-pip freeze > requirements.txt
+ERROR: Could not install packages due to an OSError: [Errno 2] No such file or directory: 'C:....'
+HINT: This error might have occurred since this system does not have Windows Long Path support enabled. You can find information on how to enable this at https://pip.pypa.io/warnings/enable-long-paths
 ```
 
-このコマンドは、現在環境にインストールされている「ライブラリ」と「そのバージョン」をリストアップし、それらを ` requirements.txt` ファイルに書き出します。このファイルは <span class="masked">既存のプロジェクトを他のPCに移行</span>する場合や、<span class="masked">同じ環境を他の開発者と共有</span> する場合に役立ちます。
-</div>
+ターミナルから以下を実行して「長いパス（Long Path）のサポート」を有効化ください (管理者権限が必要です)。
+
+```bash
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -Type DWord
+```
+
+適切に設定できたかどうかは、以下のコマンドで確認ができます。応答として `1` が返ってくれば、長いパスのサポートが有効になりました。
+
+```bash
+Get-ItemPropertyValue -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled"
+```
+
+この状態で、再度、`python -m pip install -r requirements.txt` を実行してください。
+:::
 
 ### 動作確認1 (PyGame)
 
-PyGame を使ったゲーム開発のために構築した環境について、簡単な「**動作確認**」をしていきます。VSCode で `00_game.py` という Pythonファイル を新規作成して、以下の内容を貼り付けて **保存** してください。
+PyGame を使ったゲーム開発のために構築した環境について、簡単な「**動作確認**」をしていきます。VSCode で **00_game.py** という Pythonファイル を新規作成して、以下の内容を貼り付けて **保存** してください。
+
+- **00_game.py** を **.venv** フォルダの内部に作成しないように注意してください。
 
 ```python{.numberLines caption="00_game.py"}
 import random as r
@@ -349,11 +414,11 @@ if __name__ == "__main__":
   print(f'プログラムを「コード{code}」で終了しました。')
 ```
 
-次に `00_game.py` がアクティブな状態 (= VSCodeでタブが選択されている状態) で、左端の **デバッグアイコン** (再生ボタンに虫のアイコン) を押下し、左パネル内の「`launch.json` **ファイルを作成します**」という文字列をクリックします。
+次に **00_game.py** がアクティブな状態 (= VSCodeでタブが選択されている状態) で、左端の **デバッグアイコン** (再生ボタンに虫のアイコン) を押下し、左パネル内の「`launch.json` **ファイルを作成します**」という文字列をクリックします。
 
 ![img](figs/22/debug-01.png)
 
-VSCode の画面上部に「**デバッガーの選択**」というメニューが表示されるので「**Pytho Debugger**」を選択します。
+VSCode の画面上部に「**デバッガーの選択**」というメニューが表示されるので「**Python Debugger**」を選択します。
 
 ![img](figs/22/debug-04.png)
 
@@ -361,27 +426,37 @@ VSCode の画面上部に「**デバッガーの選択**」というメニュー
 
 ![img](figs/22/debug-02.png)
 
-上記の操作により `launch.json` というファイルがプロジェクトフォルダ内に自動的に作成され、そのファイルタブが開きます。このファイルに対して特に変更すべき内容はないので、`launch.json` の**タブを閉じます**。なお、このファイルは `.vscode/launch.json` に配置されるので、先のステップで「デバッグ構成」を間違って選択した場合や、「デバッグ構成」を変更・カスタマイズしたい場合は、このファイルを削除・編集して対応してください。
+上記の操作により **launch.json** というファイルがプロジェクトフォルダ内に自動的に作成され、そのファイルタブが開きます。このファイルに対して特に変更すべき内容はないので、**launch.json** を保存し、タブを閉じてください。
 
-再び `00_game.py` をアクティブにしてから `F5` を押下します。
+::: {.balloon .char-01 .face-05 .tone-blue}
+このファイルは `.vscode/launch.json` に配置されるので、先のステップで「デバッグ構成」を間違って選択した場合や、「デバッグ構成」を変更・カスタマイズしたい場合は、このファイルを削除・編集して対応してください。
+:::
 
-<div class="note type-tips">
+再び **00_game.py** をアクティブにしてから `[F5]` を押下します。
+
+::: {.balloon .char-01 .face-04 .tone-blue}
 初回実行時のみ、ウィンドウが表示される前にエラーでプログラムが停止する場合があります。その際は、再実行してください。
-</div>
+:::
 
 次のようなウィンドウが立ち上がり、黒色の背景に「緑色の円」がランダムに描画される処理ができていれば成功です。また、<span class="masked">スペースキーを押下すると、描画される図形が 円 (Circle) から 四角形 (Rectangle) に切り替わること</span> も確認してください。
 
-以降、`F5` を押下すればデバッグモードでプログラムが実行されます。また、非デバッグ環境 (=本番環境) で実行したい場合は、仮想環境が有効化された PowerShell で `python 00_game.py` のようにコマンドを打ち込んでください。
-
 ![img](figs/22/pygame-00.png)
 
-実行結果やプログラムに記載したコメントと照らしあわせながら、プログラム `00_game.py` を解読・理解してください。その際、ウェブ検索やChatGPTなどを積極的に活用してください ([ChatGPTの活用例](https://chat.openai.com/share/cbcc258f-25ca-482e-840d-f3f347b62e09))。また、**PyGame の公式リファレンス**[https://www.pygame.org/docs/](https://www.pygame.org/docs/)も利用してください (リファレンスは、英語で書かれているので必要に応じてブラウザの翻訳機能を利用してください) 。
+::: {.balloon .char-01 .face-02 .tone-yellow}
+以降、対象ファイルがアクティブな状態で `[F5]` を押下すればデバッグモードでプログラムが実行されます。また、非デバッグ環境 (=本番環境) で実行したい場合は、仮想環境が有効化された PowerShell で `python 00_game.py` のようにコマンドを打ち込んでください。
+:::
+
+実行結果やプログラムに記載したコメントと照らしあわせながら、プログラム **00_game.py** を解読・理解してください。その際、ChatGPT などの生成AIを積極的に活用してください。また、[PyGame の公式リファレンス](https://www.pygame.org/docs/) も利用してください (リファレンスは、英語で書かれているので必要に応じてブラウザの翻訳機能を利用してください) 。
 
 <div class="note type-caution">
 **ウェブ検索における注意事項**
 
-例えば、上記のプログラムの **第40行目** `pg.draw.circle(screen,c,(x,y),rr)` について**ウェブで検索する際**、<span class="masked">`pg.draw.circle`</span> というキーワードは最適ではありません。このプログラムでは `import pygame as pg` のように **略称 (エイリアス)** を設定しています。ウェブ検索する際は<span class="masked">`pygame.draw.circle`</span> のように書き換えることが推奨されます (現在の検索エンジンでは、内部的にうまく変換してくれるので `pg.draw.circle` でも、それなりの検索をしてくれますが...)。
+例えば、上記のプログラムの **第40行目** `pg.draw.circle(screen,c,(x,y),rr)` について**ウェブで検索する際**、`pg.draw.circle` というキーワードは最適ではありません。
+
+このプログラムでは `import pygame as pg` のように **略称 (エイリアス)** を設定しています。ウェブ検索する際は `pygame.draw.circle` のように書き換えることが推奨されます。
 </div>
+
+#### 演習
 
 プログラムについて、ある程度まで理解が進んだら次の演習に取り組んでください。
 
@@ -412,9 +487,9 @@ VSCode の画面上部に「**デバッガーの選択**」というメニュー
 
 ### 動作確認2 (Jupyter)
 
-ゲーム開発においては、ゲーム本体のプログラム開発のほかに <span class="masked">様々なゲームデータの作成、編集、確認など</span> が必要となります。**これらの作業にはノートブック環境のほうが便利なことが多いため**、このプロジェクトフォルダには「**Jupyter環境**」も構築しました ( ` requirements.txt` には Jupyter関連のライブラリが含まれています)。以下、Jupyter環境の動作確認をしていきます。
+ゲーム開発においては、ゲーム本体のプログラム開発のほかに <span class="masked">様々なゲームデータの作成、編集、確認など</span> が必要となります。**これらの作業にはノートブック環境のほうが便利なことが多いため**、このプロジェクトフォルダには「**Jupyter環境**」も構築しました ( `requirements.txt` には Jupyter関連のライブラリが含まれています)。以下、Jupyter環境の動作確認をしていきます。
 
-VSCode 上から `00_jupyter.ipynb` というファイルを新規作成してください。なお、拡張子の `ipynb` は <span class="masked">Interactive Python Notebook (対話的Pythonノートブック)</span> と覚えてください。
+VSCode で **00_jupyter.ipynb** というファイルを新規作成してください。なお、拡張子の `ipynb` は <span class="masked">Interactive Python Notebook (対話的Pythonノートブック)</span> と覚えてください。
 
 ![img](figs/22/vscode-04.png)
 
@@ -441,7 +516,7 @@ VSCode画面上部に、カーネル (Python実行環境) 候補が表示され�
 
 ### Jupyterにおけるライブラリ認識の不具合と対処
 
-Jupyter において適切にカーネルを選択していても、後日、プロジェクトを再開した際、コードセルのなかで以下のように「**ライブラリが見つからない**」という旨の警告が表示されることがあります (コードセルの「実行」は問題なくできるもののの、警告が表示されたり、コード補完が機能しなかったりする症状です)。
+Jupyter において適切にカーネルを選択していても、後日、プロジェクトを再開した際、コードセルのなかで以下のように「**ライブラリが見つからない**」という旨の警告が表示されることがあります (コードセルの「実行」は問題なくできるものの、警告が表示されたり、コード補完が機能しなかったりする症状です)。
 
 ![img](figs/22/jupyter-07.png)
 
@@ -459,7 +534,9 @@ Jupyter において適切にカーネルを選択していても、後日、プ
 
 ゲームを開発する場合、そこに使用する「画像」を予め準備しておく必要があります。自分では絵を描くことができない場合、あるいはチームメンバーに絵師がいない場合は、ウェブから **フリー素材** を入手して利用する必要があります (最近は、画像生成AIを利用するケースも増えています)。
 
-一般に **無料のフリー素材** といっても <span class="masked">様々な規約やライセンス、つまり利用条件が設定されている</span> ので十分に注意して使用してください。特に、ポートフォリオをはじめ、**ウェブや SNS などの媒体でゲームを公開・紹介する場合** には、フリー素材の「利用規約」を遵守してください (不適切な利用があると、炎上したり、訴訟問題となったりします)。
+::: {.balloon .char-01 .face-02 .tone-yellow}
+一般に **無料のフリー素材** といっても、様々な規約やライセンス、つまり利用条件が設定されているので十分に注意して使用してください。特に、ポートフォリオをはじめ、**ウェブや SNS などの媒体でゲームを公開・紹介する場合** には、フリー素材の「利用規約」を遵守してください (不適切な利用があると、炎上したり、訴訟問題となったりします)。
+:::
 
 ここでは「**spellyon氏**」が「**点睛集積** ([http://dispell.net/](http://dispell.net/))」において配付している画像素材を利用させてもらいます。この画像素材を使用して以降の演習を行なう場合は、点睛集積の **利用規約** [http://dispell.net/rule_material.html](http://dispell.net/rule_material.html) を確認して、承諾のうえ利用してください。
 
@@ -467,9 +544,9 @@ Jupyter において適切にカーネルを選択していても、後日、プ
 
 ### 画像データの準備例1
 
-ここでは、ウェブから画像をダウンロードして、内容の確認し、トリミング (大きな画像から必要な部分を切り出すこと) と拡大縮小をして、保存するという流れでゲームに使用するための前処理を行ないます。この前処理には **Jupyter環境** (ノートブック環境) を使用します。
+ここでは、ウェブから画像をダウンロードして、内容を確認し、トリミング (大きな画像から必要な部分を切り出すこと) と拡大縮小をして、保存するという流れでゲームに使用するための前処理を行ないます。この前処理には **Jupyter環境** (ノートブック環境) を使用します。
 
-VSCode上で `01_キャラチップの作成.ipynb` というファイルを新規作成してください (カーネルも適切に選択しておいてください)。
+VSCode上で **01_キャラチップの作成.ipynb** というファイルを新規作成してください (カーネルも適切に選択しておいてください)。
 
 #### ダウンロード
 
@@ -478,12 +555,14 @@ VSCode上で `01_キャラチップの作成.ipynb` というファイルを新�
 - ウェブ検索「[スクレイピング 注意点](https://www.google.com/search?q=スクレイピング+注意点)」
 
 
-次のプログラムは、指定したURLからファイルをダウンロードして、プロジェクトフォルダ内の `data/download/` に保存するプログラムになります。このプログラムにはフォルダの有無を確認する処理 (**第07行目**)、フォルダを作成する処理 (**第08行目**) なども含まれています。なお、ウェブからデータをダウンロードする処理 (`requests`関連) については[第19回講義](lecture19.html#csvファイルの読込み)で解説済みです。
+次のプログラムは、指定したURLからファイルをダウンロードして、プロジェクトフォルダ内の **data/download/** に保存するプログラムになります。このプログラムにはフォルダの有無を確認する処理 (**第07行目**)、フォルダを作成する処理 (**第08行目**) なども含まれています。
+
+- ウェブからデータをダウンロードする処理 (`requests`関連) については [第19回講義](lecture19.html#csvファイルの読込み) で解説済みです。
 
 **第11行目**では **点睛集積** で **spellyon氏** が公開している東方キャラの画像素材の URL を設定し、**第10行目**ではローカル環境に保存する際のファイルネームを設定しています。基本的には、この2行を変更すれば、他の素材のダウンロードに再利用ができます。
 
 
-```python{.numberLines caption="画像のダウンロード"}
+```python{.numberLines caption="01_キャラチップの作成.ipynb (画像のダウンロード)"}
 %reset -f
 import os
 import requests
@@ -509,15 +588,17 @@ else :
 
 ![img](figs/22/vscode-01.png)
 
-この素材画像は、アスキー社の[RPGツクール2000](https://ja.wikipedia.org/wiki/RPGツクール2000) の仕様に基づく **歩行キャラ素材** になります。前後左右の向きについて、アニメーションのための3パターンの透過画像が収録された形式になっています。
+この素材画像は、アスキー社の [RPGツクール2000](https://ja.wikipedia.org/wiki/RPGツクール2000) の仕様に基づく **歩行キャラ素材** になります。前後左右の向きについて、アニメーションのための3パターンの透過画像が収録された形式になっています。
 
-**演習**: `http://dispell.net/img/v4_yukkuri.png` を `data/download/` フォルダに `char-chip-02.png` として保存してください。
+**演習**: [http://dispell.net/img/v4_yukkuri.png](http://dispell.net/img/v4_yukkuri.png) を **data/download/** フォルダに **char-chip-02.png** として保存してください。
 
 #### 画像と構成情報の表示
 
-Pythonプログラムから「画像」と「その基本情報 (画像サイズなど)」を確認してみます。ノートブック (`01_キャラチップの作成.ipynb`) にコードセルを追加し、次のプログラムを貼り付けて実行してください。このプログラムでは、OpenCV の `imread` を使用して画像を読込み、`shape` プロパティから **画像の横と縦の情報** を取得して表示しています。また画像本体も出力セルに表示しています。これらは、いずれも[**前回講義で学んだ内容**](lecture21.html#表示方法5)となります。
+Pythonプログラムから「画像」と「その基本情報 (画像サイズなど)」を確認してみます。ノートブック (**01_キャラチップの作成.ipynb**) にコードセルを追加し、次のプログラムを貼り付けて実行してください。
 
-```python{.numberLines caption="画像と構成情報の表示"}
+このプログラムでは、OpenCV の `imread` を使用して画像を読込み、`shape` プロパティから **画像の横と縦の情報** を取得して表示しています。また画像本体も出力セルに表示しています。これらは、いずれも [**前回講義で学んだ内容**](lecture21.html#表示方法5) となります。
+
+```python{.numberLines caption="01_キャラチップの作成.ipynb (画像と構成情報の表示)"}
 %reset -f
 import cv2
 from IPython.display import Image
@@ -542,18 +623,19 @@ Image(open(path,'rb').read())
 
 #### 画像の詳細確認
 
-画像データの詳細を確認するために、**1キャラ・1方向・1パターンのみを切り出し**、拡大表示をしてみたいと思います。ここでは、画像内の余白の大きさも確認できるように「グリッド」や「目盛り」もあわせて表示します。このために、可視化ライブラリである **Matplolib** を使用します。
+画像データの詳細を確認するために、**1キャラ・1方向・1パターンのみを切り出し**、拡大表示をしてみたいと思います。ここでは、画像内の余白の大きさも確認できるように「グリッド」や「目盛り」もあわせて表示します。このために、可視化ライブラリである **Matplotlib** を使用します。
 
 ![img](figs/22/jupyter-04.png)
 
-以下に、`'char-chip-01.png'` の一番左上、つまり[博麗霊夢](https://dic.pixiv.net/a/博麗霊夢)の「後向き」「アニメーションパターン1」について拡大出力するプログラムを示します。既に確認したように1キャラの1パターン分の画像サイズは <span class="masked">24x32</span> であり、**第11行目** の `raw[0:32,0:24]` では、NumPy配列 (ndarrayオブジェクト) に対する **スライス** を使って当該範囲を抜き出しています。スライスについては[第12回講義](lecture12.html#リストの扱いに関する補足③-スライス)で学んでいますが、理解が不十分な場合、ウェブの解説記事やYouTube動画、ChatGPTなどを利用して学習してください。
+以下に、`'char-chip-01.png'` の一番左上、つまり [博麗霊夢](https://dic.pixiv.net/a/博麗霊夢) の「後向き」「アニメーションパターン1」について拡大出力するプログラムを示します。既に確認したように1キャラの1パターン分の画像サイズは <span class="masked">24x32</span> であり、**第12行目** の `raw[0:32,0:24]` では、NumPy配列 (ndarrayオブジェクト) に対する **スライス** を使って当該範囲を抜き出しています。スライスについては [第12回講義](lecture12.html#リストの扱いに関する補足③-スライス) で学んでいますが、理解が不十分な場合、ウェブの解説記事やYouTube動画、ChatGPTなどを利用して学習してください。
 
-**(プロンプト例)**
+:::prompts
 
-> Pythonおいて、OpenCVライブラリを利用してカラー画像を読み込むと、NumPyの3次元配列として扱われます。この3次元配列に対する「スライス」という操作について意味が分かりません。例えば、スライスを使って画像のトリミング（指定範囲の切り出し）ができるらしいのですが、私にはよくわかりません。複数の具体例を挙げながら解説してください。
+- Pythonにおいて、OpenCVライブラリを利用してカラー画像を読み込むと、NumPyの3次元配列として扱われます。この3次元配列に対する「スライス」という操作について意味が分かりません。例えば、スライスを使って画像のトリミング（指定範囲の切り出し）ができるらしいのですが、私にはよくわかりません。複数の具体例を挙げながら解説してください。
+:::
 
 
-```python{.numberLines caption="画像の詳細確認 (01_キャラチップの作成.ipynb)"}
+```python{.numberLines caption="01_キャラチップの作成.ipynb (画像の詳細確認)"}
 %reset -f
 import cv2
 import numpy as np
@@ -581,7 +663,7 @@ ax.set_xticklabels(np.arange(0, width),fontsize=5)
 ax.set_yticks(np.arange(0, height))
 ax.set_yticklabels(np.arange(0, height),fontsize=5)
 
-# 副主目盛の設定
+# 副目盛の設定
 plt.tick_params(which='minor', 
                 length=0, labeltop=True, labelright=True )
 ax.set_xticks(np.arange(0.5, width-0.5,1), minor=True)
@@ -592,7 +674,7 @@ ax.grid(which='minor', color='#555')
 plt.show()
 ```
 
-**第15行目**以降は、Matplotlib に関するものであり、**今回の講義内容の本質ではないため**、現時点では深く理解する必要はありません (理解して自在に使えるようになるとあらゆる場面で役立ちますが)。
+**第16行目**以降は、Matplotlib に関するものであり、**今回の講義内容の本質ではないため**、現時点では深く理解する必要はありません (理解して自在に使えるようになるとあらゆる場面で役立ちますが)。
 
 ---
 
@@ -606,7 +688,7 @@ plt.show()
 
 `reimu.png` を出力するプログラムを次に示します。
 
-```python{.numberLines caption="前処理した画像の保存"}
+```python{.numberLines caption="01_キャラチップの作成.ipynb (前処理した画像の保存)"}
 %reset -f
 import os
 import cv2
@@ -664,7 +746,7 @@ Image(open(output_path,'rb').read())
 
 要修正 (**第23行目**) の部分を含むプログラムは次のようになります。
 
-```python{.numberLines caption="画像の拡大"}
+```python{.numberLines caption="01_キャラチップの作成.ipynb (画像の拡大)"}
 # 画像の詳細確認
 %reset -f
 import cv2
@@ -704,7 +786,7 @@ ax.set_xticklabels(np.arange(0, width),fontsize=5)
 ax.set_yticks(np.arange(0, height))
 ax.set_yticklabels(np.arange(0, height),fontsize=5)
 
-# 副主目盛の設定
+# 副目盛の設定
 plt.tick_params(which='minor', 
                 length=0, labeltop=True, labelright=True )
 ax.set_xticks(np.arange(0.5, width-0.5,1), minor=True)
@@ -738,7 +820,14 @@ cv2.imwrite(output_path,img)
 
 DOT ILLUST で配付している画像素材は、**プログラムから直接ダウンロードすることはできないので** (=HTTP GET リクエストに適切なリファラが含まれていないとアクセス拒否されるので)、ブラウザを開いて手作業で画像をダウンロードして `data/download/` フォルダに `map-ground-center.png` として保存してください。ダウンロードした画像を確認すると、配付されているオリジナル画像は **500x500** であることが分かります。
 
-- ウェブ検索「[リファラ](https://www.google.com/search?q=リファラ)」
+:::prompts
+
+- ウェブの文脈において「リファラ」とはなんですか。「HTTP GET リクエストに適切なリファラが含まれていないとアクセス拒否されるので、プログラムから直接ダウンロードすることはできません」と言われたのですが、どういうことですか。
+
+:::
+
+
+#### 演習
 
 **演習1**: `data/download/map-ground-center.png` を **48x48** の画像にリサイズ (縮小して) して `data/img/map-ground-center.png` として出力せよ。
 
@@ -752,9 +841,11 @@ DOT ILLUST で配付している画像素材は、**プログラムから直接�
 
 ## PyGame の Vector2 オブジェクト
 
-このセクションでは、PyGame で2次元ゲームを開発する際に必須となる[Vector2](https://www.pygame.org/docs/ref/math.html#pygame.math.Vector2)というクラスについて、(今後、避けては通ることができない「[オブジェクト指向プログラミング](https://www.google.com/search?q=)」の初歩の初歩を交えながら) 解説していきます。オブジェクト指向プログラミングには <span class="masked">字句からは極めてイメージしずらい専門用語が多数登場</span> しますが、段階的に慣れて、理解を深めていってください。一気に理解することは実質的に不可能です。
+このセクションでは、PyGame で2次元ゲームを開発する際に必須となる[Vector2](https://www.pygame.org/docs/ref/math.html#pygame.math.Vector2)というクラスについて、(今後、避けては通ることができない「[オブジェクト指向プログラミング](https://www.google.com/search?q=オブジェクト指向プログラミング)」の初歩の初歩を交えながら) 解説していきます。オブジェクト指向プログラミングには <span class="masked">字句からは極めてイメージしづらい専門用語が多数登場</span> しますが、段階的に慣れて、理解を深めていってください。一気に理解することは実質的に不可能です。
 
+::: {.balloon .char-01 .face-05 .tone-blue}
 PyGame には、2次元空間の幾何ベクトルの扱いに最適化された「**Vector2**」というクラスが用意されています (3次元空間用の[Vector3](https://www.pygame.org/docs/ref/math.html#pygame.math.Vector3)もあります) 。Vector2クラスからは、「**Vector2オブジェクト**」を生成することができます (クラスは「<span class="masked">設計図</span>」、オブジェクトはその設計図に基づいて生成される「<span class="masked">実体/実物</span>」と考えてください。オブジェクトは「**インスタンス**」とも呼ばれます)。
+:::
 
 Vector2オブジェクトは、ベクトルの「X成分」と「Y成分」を表す `x` と `y` という浮動小数点数型の **プロパティ**（変数のようなもの）を持ちます。
 
@@ -762,7 +853,7 @@ Vector2オブジェクトは、ベクトルの「X成分」と「Y成分」を�
 
 `02_vector2.ipynb` を作成して、実際に確認してみてください。
 
-```python{.numberLines caption="Vector2の初期化と型確認"}
+```python{.numberLines caption="02_vector2.ipynb (Vector2の初期化と型確認)"}
 %reset -f
 import pygame as pg
 
@@ -781,7 +872,9 @@ print(vec_a)         # => [77.7, 42.9]
 ```
 
 <div class="note type-tips">
-上記のコード実行時 (初回) に、以下のような警告がでる場合があります。PyGameライブラリの問題ないので、気にする必要はありません。興味がある学生は、生成AIに内容を解説してもらってください。
+上記のコード実行時 (初回) に、以下のような警告がでる場合があります。
+
+これは PyGame ライブラリ側の問題なので、気にする必要はありません。興味がある学生は、生成AIに内容を解説してもらってください。
 
 ```
 c:\Users\xxxx\Documents\Pygame-Playground\.venv\Lib\site-packages\pygame\pkgdata.py:25 UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81. from pkg_resources import resource_stream, resource_exists
@@ -791,7 +884,7 @@ c:\Users\xxxx\Documents\Pygame-Playground\.venv\Lib\site-packages\pygame\pkgdata
 
 Vector2オブジェクト同士は、次のように加減算も可能です。
 
-```python{.numberLines caption="Vector2の加減算"}
+```python{.numberLines caption="02_vector2.ipynb (Vector2の加減算)"}
 %reset -f
 import pygame as pg
 
@@ -815,7 +908,7 @@ vec_b = np.array([10, -20])
 
 print(type(vec_a)) # => <class 'numpy.ndarray'>
 
-vec = vec_a + vec_b  # ndarray同士の減算 
+vec = vec_a + vec_b  # ndarray同士の加算
 print(vec) # => [41.5 22.9]
 
 vec = vec_a - vec_b  # ndarray同士の減算
@@ -826,7 +919,7 @@ Vector2 が2次元ゲーム開発において **ndarray よりも便利な理由
 
 Vector2 の各種メソッドの利用例を次に示します。
 
-```python{.numberLines caption="Vector2の各種メソッド"}
+```python{.numberLines caption="02_vector2.ipynb (Vector2の各種メソッド)"}
 %reset -f
 import pygame as pg
 
@@ -977,7 +1070,7 @@ PyGameで使用するための手順は以下のようになります。
 
 ![img](figs/22/pic-02.png)
 
-</div>>
+</div>
 
 **演習1**: フォントサイズを変更して、その結果について確認せよ。
 
@@ -1017,7 +1110,7 @@ ball_v += ball_a
 
 **演習2**: ボールを塗りつぶしにせよ。
 
-**演習3**: `pg.draw.circle` では円の中心座標ではなく、<span class="masked">円の外接矩形の左上の座標</span> を与えて描画位置を指示するオプションも用意されている。[公式レファレンス](https://www.pygame.org/docs/ref/draw.html#pygame.draw.circle)で確認せよ。
+**演習3**: `pg.draw.ellipse` を使い、<span class="masked">円の外接矩形の左上座標と幅・高さ</span> を指定して円を描け。幅と高さを同じ値 (直径) に設定し、`pg.draw.circle` と同じ位置・大きさの円になることを確認せよ。[公式リファレンス](https://www.pygame.org/docs/ref/draw.html#pygame.draw.ellipse)も参照すること。
 
 ### ボールの衝突処理
 
@@ -1061,7 +1154,7 @@ elif ball_p.x - ball_r < 0:
 
 VSCode で `03_game_02.py` というファイル (≠ノートブック) を新規作成して、以下のプログラムを貼り付けて、実行してください。これは、さきほどのプログラム `03_game_01.py` に **次のような改良・機能** を加えたものになります。
 
-- スペースキーを押下をするとボールが「空中ジャンプ」する機能をつけた。
+- スペースキーを押下するとボールが「空中ジャンプ」する機能をつけた。
 - ボールを自然な動きに近づけた (最終的に静止するようにした)。
 - 画像を使用して地面を描くようにした。
 
@@ -1190,7 +1283,7 @@ ball_v += ball_a
 
 まずは、ゲームループの外側の **第25行目** で 変数 `jump` を初期化しています。この変数はゲームループのなかで「フラグ」として使用するもので、ジャンプ操作入力があったときに `True` に書き換え、`True` のときにジャンプ用の追加処理を実行します。
 
-**第30行目～第38行目** ではプレイヤからのキーボード入力を確認して、スペースキーの押下が検出されたら `jump` に `True` を代入しています。**第37行目** の `pg.K_SPACE` を入れ替えれば、他キーの押下を検出することができます。VSCode 環境で `pg.K_` まで入力すると候補が表示されます。定数の一覧は[公式リファレンス](https://www.pygame.org/docs/ref/key.html)を確認してください。なお、スペースキーを押下し続けても `event.type == pg.KEYDOWN` が `True` と判定されるのは <span class="masked">1回のみ</span> です。
+**第30行目～第38行目** ではプレイヤからのキーボード入力を確認して、スペースキーの押下が検出されたら `jump` に `True` を代入しています。**第37行目** の `pg.K_SPACE` を入れ替えれば、他のキーの押下を検出することができます。VSCode 環境で `pg.K_` まで入力すると候補が表示されます。定数の一覧は[公式リファレンス](https://www.pygame.org/docs/ref/key.html)を確認してください。なお、スペースキーを押下し続けても `event.type == pg.KEYDOWN` が `True` と判定されるのは <span class="masked">1回のみ</span> です。
 
 **第45行目** では、変数 `jump` の値を確認して `True` のときにだけ **第46行目～第49行目** が実行されるようにしています。**第46行目** ではボールを塗りつぶしています。**第47行目** では画面上方に向かってボールがジャンプするように速度を書き換えています。**第48行目** では[第19回講義](lecture19.html#条件式-三項演算子)で学んだ **条件式 (三項演算子)** を使って、現在の進行方向 (左右) の速度を少しだけ増やしています。また、**第49行目** では `jump` の値を `False` に戻しています。この処理を忘れると <span class="masked">1回のスペースキーの押下で永遠にジャンプ操作が実行される (画面外に飛んでいく) ようになってしまう</span> ので注意してください。
 
@@ -1222,7 +1315,7 @@ for x in range(0,disp_w,int(ground_s.x)):
 
 ### ボールの動きを改善
 
-ボールの動きの改善は **第53行目～第59行目** でおこなっています。より良い方法も考えられます、各自で工夫してみてください。
+ボールの動きの改善は **第53行目～第59行目** でおこなっています。より良い方法も考えられます。各自で工夫してみてください。
 
 ```python{.numberLines startFrom="53" caption="03_game_02.py(抜粋)"}
 ## 地面との衝突処理
