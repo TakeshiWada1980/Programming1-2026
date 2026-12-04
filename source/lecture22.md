@@ -17,6 +17,14 @@ var:
   - 3年 [プログラミング3](https://takeshiwada1980.github.io/Programming3-2026/) で作成されたTodoアプリの [作品共有](https://omunet-my.sharepoint.com/:t:/g/personal/z21707r_omu_ac_jp/IQCpSh7zTNpZS7kiYVonZhn5AR_f9MU1rABTV83lC9srbqI?e=bCn4QQ) <font size="-1">(学内のみ)</font>
 
 
+:::prompts
+
+- 以下は、私が開発したポートフォリオ (作品集) です。  
+https://github.com/XXXX/YYYY  
+あなたは、IT企業でエンジニアの採用を担当する立場にあります。多数の応募者のリポジトリを限られた時間で確認することを想定して、このポートフォリオを評価してください。技術力、発想力、課題解決力が伝わる内容になっているか、採用面接を実施してみたいかという観点から評価してください。十分にアピールできていない点や、追加・改善すべき内容について具体的な助言をしてください。過度な称賛や遠慮は不要です。
+
+:::
+
 
 ### 今回講義の達成目標
 
