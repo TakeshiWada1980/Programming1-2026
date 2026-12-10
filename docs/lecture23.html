@@ -302,7 +302,7 @@ class="toc-section-number">6.5</span> 名前マングリングについて</a></
       と読みます。</p>
       <p>さらに、<strong>第33行目</strong> で <code>pg.transform.scale</code>
       によって「拡大処理」をしています。<code>scale</code> 関数の第1引数には「元画像」、第2引数には
-      <span class="masked">拡大後の画像サイズ</span> を<a
+      <span class="masked">拡大後の画像サイズ</span> を <a
       href="lecture22.html#pygame-の-vector2-オブジェクト">Vector2 オブジェクト</a> や
       <strong>タプル</strong> で与えます。</p>
       <p><strong>第30行目</strong>から<strong>第32行目</strong>の処理については、次のように様々な書き方ができます。<strong>いずれのスタイルで記述されていても読解できることが求められます</strong>。文章の表現と同じで
@@ -335,10 +335,10 @@ class="toc-section-number">6.5</span> 名前マングリングについて</a></
 <span id="cb9-31"><a href="#cb9-31"></a>pose_w, pose_h <span class="op">=</span> <span class="dv">24</span>, <span class="dv">32</span></span>
 <span id="cb9-32"><a href="#cb9-32"></a>tmp <span class="op">=</span> reimu_img_raw.subsurface(pg.Rect((pose_x,pose_y),(pose_w,pose_h)))</span></code></pre></div>
       <hr />
-      <p>また、<strong>第33行目</strong> の「<strong>拡大処理</strong>」には<a
-      href="lecture22.html#ボールがバウンドするゲーム-改良版2">前回講義の最後に示したサンプルコード</a>で使用した
-      <code>pg.transform.rotozoom</code> を使用することもできます。ただし
-      <code>pg.transform.scale</code> と <code>pg.transform.rotozoom</code>
+      <p>また、<strong>第33行目</strong> の「<strong>拡大処理</strong>」には <a
+      href="lecture22.html#ボールがバウンドするゲーム-改良版2">前回講義の最後に示したサンプルコード</a>
+      で使用した <code>pg.transform.rotozoom</code> を使用することもできます。</p>
+      <p>ただし <code>pg.transform.scale</code> と <code>pg.transform.rotozoom</code>
       では出力に「差異」が生じます。詳しくは、<span class="masked">実際に実行結果 (画面出力の違い)
       を比較した</span>
       うえで、ウェブ検索などを利用して<strong>内部処理の違い</strong>を探ってみてください。</p>
@@ -377,10 +377,10 @@ class="toc-section-number">6.5</span> 名前マングリングについて</a></
       関数の第1引数には「<strong>描画先</strong>」、第2引数には「<strong>線色</strong>」、第3引数には
       <span class="masked">線分の始点座標のVector2やタプル/リスト</span>、第4引数には <span
       class="masked">線分の終点座標のVector2やタプル/リスト</span> を与えます。</p>
-      <p><strong>線幅</strong> の設定については<a
-      href="https://www.pygame.org/docs/ref/draw.html#pygame.draw.line">公式リファレンス</a>を参照してください。また、<span
-      class="masked">アンチエイリアシングした線分</span> を描画する <code>pg.draw.aaline</code>
-      関数も存在します。</p>
+      <p><strong>線幅</strong> の設定については <a
+      href="https://www.pygame.org/docs/ref/draw.html#pygame.draw.line">公式リファレンス</a>
+      を参照してください。また、<span class="masked">アンチエイリアシングした線分</span> を描画する
+      <code>pg.draw.aaline</code> 関数も存在します。</p>
       <hr />
       <p><strong>演習</strong>: グリッドの「色」と「<strong>線幅</strong>」を変更せよ。</p>
       <h2 data-number="3.3" id="キャラクタの描画"><span class="header-section-number">3.3</span>
@@ -564,7 +564,7 @@ class="toc-section-number">6.5</span> 名前マングリングについて</a></
       を返します。なお、Pythonのリストの特性上、<code>cmd_move</code> が <code>-1</code> のとき
       <code>m_vec[cmd_move]</code> とすると <span
       class="masked"><code>pg.Vector2(-1,0)</code></span> が返ってくるので注意してください (<a
-      href="lecture08.html#リストのインデックス範囲">第08回講義</a>を参照)。</p>
+      href="lecture08.html#リストのインデックス範囲">第08回講義</a> を参照)。</p>
       <p>ここで、移動コマンドの 整数値 <code>0,1,2,3</code> を <code>上,右,下,左</code>
       に対応させているのは、<code>data/img/reimu.png</code> (=RPGツクール2000
       の移動キャラのフォーマット) の画像ならびが、上から順に <code>上,右,下,左</code>
@@ -600,8 +600,8 @@ class="toc-section-number">6.5</span> 名前マングリングについて</a></
       <p>まず <strong>第46行目</strong> で、ゲームループごとに <code>cmd_move</code> を
       <code>-1</code> (=移動入力なし) に初期化しています。つづいて
       <strong>第52行目</strong>から<strong>第60行目</strong> で、カーソルキーの押下 (Key Down)
-      を検出して <code>cmd_move</code> を更新しています。キー入力の検出については、既に<a
-      href="lecture22.html#動作確認1-pygame">前回講義</a>で学んでいます。</p>
+      を検出して <code>cmd_move</code> を更新しています。キー入力の検出については、既に <a
+      href="lecture22.html#動作確認1-pygame">前回講義</a> で学んでいます。</p>
       <p>なお、<strong>キーの押下を続けているとき</strong>、連続的に <code>cmd_move</code>
       を更新する方法については次回講義で扱います。現状では、キーの押下を続けていても、押下した瞬間のゲームループのときしか
       <code>cmd_move</code> の値は更新されません。</p>
@@ -633,13 +633,13 @@ class="toc-section-number">6.5</span> 名前マングリングについて</a></
       </ul>
       <h1 data-number="5" id="キャラクタの向きとアニメーションの追加"><span
       class="header-section-number">5</span> キャラクタの「向き」と「アニメーション」の追加</h1>
-      <p><code>05_game2_01.py</code>
+      <p><strong>05_game2_01.py</strong>
       というファイルを新規作成して、以下のプログラムを貼り付けて実行し、動作を確認してください。このプログラムは、変数
       <code>reimu_d</code> の値に対応して <span
       class="masked">キャラクタの「向き」に応じた画像が表示される</span>
       ようにして、さらにキャラクタが「<strong>足踏みのアニメーション</strong>」をするように改良したものになります。</p>
       <p>ついに <strong>100行を超えるプログラム</strong> になってきましたが、先のセクション の
-      <code>05_game2_00-b.py</code> から変更されている部分は
+      <strong>05_game2_00-b.py</strong> から変更されている部分は
       <strong>第36行目</strong>から<strong>第45行目</strong>、<strong>第83行目</strong>から<strong>第86行目</strong>
       だけになります。恐れる必要はありません。</p>
       <div class="sourceCode" id="cb19" data-caption="05_game2_01.py"><pre
